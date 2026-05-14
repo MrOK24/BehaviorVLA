@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title" content="BehaviorVLA - Learning Behavioral Representation for Vision-Language-Action Model">
+  <meta name="description" content="BehaviorVLA learns temporally coherent behavioral representations for robust vision-language-action manipulation under distribution shift.">
+  <meta name="keywords" content="BehaviorVLA, vision-language-action, robotics, behavior representation, manipulation, RoboTwin, LIBERO, CALVIN">
+  <meta name="author" content="Bing Hu, Zaijing Li, Rui Shao, Junda Chen, April Hua Liu, Wei-Shi Zheng, Liqiang Nie">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BehaviorVLA Project Page">
+  <meta property="og:title" content="From Abstraction to Instantiation: Learning Behavioral Representation for Vision-Language-Action Model">
+  <meta property="og:description" content="BehaviorVLA learns a low-dimensional behavioral manifold for robust VLA manipulation across simulation and real-world settings.">
+  <meta property="og:image" content="static/images/behaviorvla-page-01.png">
+  <meta property="og:image:alt" content="BehaviorVLA paper overview">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BehaviorVLA">
+  <meta name="twitter:description" content="Learning behavioral representations for robust vision-language-action manipulation.">
+  <meta name="twitter:image" content="static/images/behaviorvla-page-01.png">
+
+  <meta name="citation_title" content="From Abstraction to Instantiation: Learning Behavioral Representation for Vision-Language-Action Model">
+  <meta name="citation_author" content="Hu, Bing">
+  <meta name="citation_author" content="Li, Zaijing">
+  <meta name="citation_author" content="Shao, Rui">
+  <meta name="citation_author" content="Chen, Junda">
+  <meta name="citation_author" content="Liu, April Hua">
+  <meta name="citation_author" content="Zheng, Wei-Shi">
+  <meta name="citation_author" content="Nie, Liqiang">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="International Conference on Machine Learning">
+  <meta name="citation_pdf_url" content="static/pdfs/BehaviorVLA.pdf">
+
+  <title>BehaviorVLA | Academic Project Page</title>
+
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">
+                From Abstraction to Instantiation:<br>
+                Learning Behavioral Representation for Vision-Language-Action Model
+              </h1>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">Bing Hu</span>,
+                <span class="author-block">Zaijing Li</span>,
+                <span class="author-block">Rui Shao<sup>*</sup></span>,
+                <span class="author-block">Junda Chen</span>,
+                <span class="author-block">April Hua Liu</span>,
+                <span class="author-block">Wei-Shi Zheng</span>,
+                <span class="author-block">Liqiang Nie</span>
+              </div>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">Accepted as a Spotlight at ICML 2026</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Vision-Language-Action (VLA) models often suffer from performance degradation under distribution shifts, as they struggle to learn generalized behavior representations across varying environments. While existing approaches attempt to construct behavior representations through action-centric latent variables, they are often limited by short-horizon temporal fragmentation and static execution-alignment, leading to inconsistent behaviors in complex scenarios. To address these limitations, we propose BehaviorVLA, a framework that facilitates robust manipulation through the learning of a temporally coherent behavioral representations. Our approach features two symmetric components: (1) the Visuomotor Behavior Encoder (VBE), which utilizes a causal Mamba-based architecture to aggregate long-horizon trajectory information into a unified behavior representation; and (2) the Phase-conditioned Behavior Decoder (PBD), which decodes this representation into precise actions by dynamically aligning task-level priors with real-time execution progress. Experiments on RoboTwin 2.0, LIBERO, and CALVIN demonstrate state-of-the-art success rates of 58%, 98%, and 4.36 (Avg. Len), respectively. Notably, in real-world sim-to-real transfer, BehaviorVLA matches the performance of OpenVLA-OFT using only 50% of the demonstration data, showcasing its superior data efficiency and generalization.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Demo</h2>
+        <div class="columns is-variable is-5">
+          <div class="column">
+            <video class="demo-video" controls muted loop playsinline preload="metadata">
+              <source src="static/videos/place_bottles_in_basket.mp4" type="video/mp4">
+            </video>
+            <p class="has-text-centered demo-caption">Place bottles in basket</p>
+          </div>
+          <div class="column">
+            <video class="demo-video" controls muted loop playsinline preload="metadata">
+              <source src="static/videos/stack_bowl_on_plate.mp4" type="video/mp4">
+            </video>
+            <p class="has-text-centered demo-caption">Stack bowl on plate</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              This page was built using the
+              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>,
+              adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
