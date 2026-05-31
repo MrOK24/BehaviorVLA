@@ -14,13 +14,13 @@
   <meta property="og:site_name" content="BehaviorVLA Project Page">
   <meta property="og:title" content="From Abstraction to Instantiation: Learning Behavioral Representation for Vision-Language-Action Model">
   <meta property="og:description" content="BehaviorVLA learns a low-dimensional behavioral manifold for robust VLA manipulation across simulation and real-world settings.">
-  <meta property="og:image" content="static/images/behaviorvla-page-01.png">
+  <meta property="og:image" content="static/images/framework.png">
   <meta property="og:image:alt" content="BehaviorVLA paper overview">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BehaviorVLA">
   <meta name="twitter:description" content="Learning behavioral representations for robust vision-language-action manipulation.">
-  <meta name="twitter:image" content="static/images/behaviorvla-page-01.png">
+  <meta name="twitter:image" content="static/images/framework.png">
 
   <meta name="citation_title" content="From Abstraction to Instantiation: Learning Behavioral Representation for Vision-Language-Action Model">
   <meta name="citation_author" content="Hu, Bing">
@@ -39,7 +39,7 @@
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/index.css?v=20260531-9">
 
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script defer src="static/js/index.js"></script>
@@ -61,17 +61,56 @@
               </h1>
 
               <div class="is-size-5 publication-authors">
-                <span class="author-block">Bing Hu</span>,
-                <span class="author-block">Zaijing Li</span>,
-                <span class="author-block">Rui Shao<sup>*</sup></span>,
-                <span class="author-block">Junda Chen</span>,
-                <span class="author-block">April Hua Liu</span>,
-                <span class="author-block">Wei-Shi Zheng</span>,
-                <span class="author-block">Liqiang Nie</span>
+                <span class="author-block"><a href="https://mrok24.github.io/hubing.github.io/" target="_blank" rel="noopener noreferrer">Bing Hu</a><sup>1</sup></span>,
+                <span class="author-block"><a href="https://lizaijing.github.io/" target="_blank" rel="noopener noreferrer">Zaijing Li</a><sup>1,2</sup></span>,
+                <span class="author-block"><a href="https://rshaojimmy.github.io/OrionLab/" target="_blank" rel="noopener noreferrer">Rui Shao</a><sup>&dagger;1,2,3</sup></span>,
+                <span class="author-block"><a href="https://openreview.net/profile?id=~Junda_Chen2" target="_blank" rel="noopener noreferrer">Junda Chen</a><sup>1</sup></span>,
+                <span class="author-block"><a href="https://openreview.net/profile?id=~April_Hua_Liu1" target="_blank" rel="noopener noreferrer">April Hua Liu</a><sup>4</sup></span>,
+                <span class="author-block"><a href="https://www.isee-ai.cn/~zhwshi/" target="_blank" rel="noopener noreferrer">Wei-Shi Zheng</a><sup>3,5</sup></span>,
+                <span class="author-block"><a href="https://liqiangnie.github.io/index.html" target="_blank" rel="noopener noreferrer">Liqiang Nie</a><sup>1</sup></span>
+              </div>
+
+              <div class="is-size-6 publication-affiliations">
+                <span class="affiliation-block"><sup>1</sup>Harbin Institute of Technology, Shenzhen</span>
+                <span class="affiliation-block"><sup>2</sup>PengCheng Laboratory</span>
+                <span class="affiliation-block"><sup>3</sup>Shenzhen Loop Area Institute</span>
+                <span class="affiliation-block"><sup>4</sup>Shanghai University of Finance and Economics</span>
+                <span class="affiliation-block"><sup>5</sup>Sun Yat-sen University</span>
+              </div>
+
+              <div class="is-size-6 publication-correspondence">
+                <span class="author-block"><sup>&dagger;</sup>Corresponding author</span>
               </div>
 
               <div class="is-size-5 publication-authors">
-                <span class="author-block">Accepted as a Spotlight at ICML 2026</span>
+                <span class="author-block">Accepted as an Oral at ICML 2026</span>
+              </div>
+
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2605.22671" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="_ICML_26__BehaviorVLA_camera.pdf" download class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-download"></i>
+                    </span>
+                    <span>PDF</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#" aria-disabled="true" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code Coming Soon</span>
+                  </a>
+                </span>
               </div>
 
             </div>
@@ -88,6 +127,78 @@
             <div class="content has-text-justified">
               <p>
                 Vision-Language-Action (VLA) models often suffer from performance degradation under distribution shifts, as they struggle to learn generalized behavior representations across varying environments. While existing approaches attempt to construct behavior representations through action-centric latent variables, they are often limited by short-horizon temporal fragmentation and static execution-alignment, leading to inconsistent behaviors in complex scenarios. To address these limitations, we propose BehaviorVLA, a framework that facilitates robust manipulation through the learning of a temporally coherent behavioral representations. Our approach features two symmetric components: (1) the Visuomotor Behavior Encoder (VBE), which utilizes a causal Mamba-based architecture to aggregate long-horizon trajectory information into a unified behavior representation; and (2) the Phase-conditioned Behavior Decoder (PBD), which decodes this representation into precise actions by dynamically aligning task-level priors with real-time execution progress. Experiments on RoboTwin 2.0, LIBERO, and CALVIN demonstrate state-of-the-art success rates of 58%, 98%, and 4.36 (Avg. Len), respectively. Notably, in real-world sim-to-real transfer, BehaviorVLA matches the performance of OpenVLA-OFT using only 50% of the demonstration data, showcasing its superior data efficiency and generalization.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Method</h2>
+        <figure class="paper-figure">
+          <img src="static/images/framework.png" alt="Overview of the BehaviorVLA framework">
+          <figcaption>
+            <strong>Overview of BehaviorVLA.</strong>
+            Given an instruction and observation, the vision-language backbone retrieves a global behavior prototype from the memory bank once at the beginning of an episode. During execution, the Visuomotor Behavior Encoder (VBE) models the current phase online with vision, action, and behavior streams. The Phase-Conditioned Behavior Decoder (PBD) fuses the stable prototype with the evolving phase state to guide the flow policy toward temporally coherent and precise actions.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Experiments</h2>
+
+        <figure class="paper-figure paper-figure-large">
+          <h3 class="title is-4">RoboTwin 2.0</h3>
+          <img src="static/images/robotwin_results.png" alt="BehaviorVLA performance comparison on RoboTwin 2.0">
+          <figcaption>
+            <strong>Results on RoboTwin 2.0.</strong>
+            Under the Hard setting with domain randomization, BehaviorVLA reaches an average success rate of 58% across 20 bimanual manipulation tasks. The phase-conditioned predictor-corrector design improves both global coordination and local action precision in challenging scenes.
+          </figcaption>
+        </figure>
+
+        <div class="experiment-grid">
+          <figure class="paper-figure paper-figure-medium">
+            <h3 class="title is-4">LIBERO</h3>
+            <img src="static/images/libero_results.png" alt="BehaviorVLA performance comparison on LIBERO">
+            <figcaption>
+              <strong>Results on LIBERO.</strong>
+              BehaviorVLA achieves a 98.0% average success rate across the Spatial, Object, Goal, and Long suites. The strongest improvement appears on LIBERO-Long, where explicit behavior abstraction and phase-aware decoding help prevent temporal drift during extended tasks.
+            </figcaption>
+          </figure>
+
+          <figure class="paper-figure paper-figure-medium">
+            <h3 class="title is-4">CALVIN</h3>
+            <img src="static/images/calvin_results.png" alt="BehaviorVLA performance comparison on CALVIN">
+            <figcaption>
+              <strong>Results on CALVIN.</strong>
+              In the CALVIN ABC-to-D setting, which tests transfer to an unseen environment, BehaviorVLA reaches an average sequence length of 4.36. The learned behavior manifold filters scene-specific variation while preserving transferable task structure.
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="paper-figure paper-figure-wide">
+          <h3 class="title is-4">Real-World Evaluation</h3>
+          <img src="static/images/real_world_results.png" alt="BehaviorVLA results on real-world generalization and long-horizon tasks">
+          <figcaption>
+            <strong>Results on real-world manipulation.</strong>
+            On the GALAXEA R1 Lite platform, BehaviorVLA is evaluated on four generalization tasks and four long-horizon tasks. It achieves average success rates of 70% and 55%, respectively, and remains competitive with reduced training data, demonstrating strong data efficiency and robustness to changes in lighting, scenes, object instances, and positions.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column conclusion-wide">
+            <h2 class="title is-3">Conclusion</h2>
+            <div class="content has-text-justified">
+              <p>
+                In this work, we introduce BehaviorVLA, a framework designed to enhance the robustness of VLA models by learning temporally coherent behavior representations. Through the synergistic design of the Visuomotor Behavior Encoder and Phase-conditioned Behavior Decoder, our approach effectively balances global behavior abstraction with precise, phase-aligned control. Extensive experiments demonstrate that BehaviorVLA achieves state-of-the-art performance across simulation benchmarks and significantly enhances sim-to-real transfer efficiency, matching leading baselines with only 50% of the fine-tuning data. These results suggest that explicitly modeling structured behavior representations is a scalable and data-efficient path toward robust robotic manipulation in Real-World.
               </p>
             </div>
           </div>
@@ -116,20 +227,5 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content has-text-centered">
-            <p>
-              This page was built using the
-              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>,
-              adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>
