@@ -19,8 +19,7 @@
    - 当前写的是 `Accepted as a Spotlight at ICML 2026`。
 
 3. 代码链接
-   - 当前按钮为 `Code Coming Soon`。
-   - 有仓库后，把 `href="#"` 替换为 GitHub 地址，并去掉 `aria-disabled="true"`。
+   - 当前按钮为 `Code`，指向 https://github.com/iLearn-Lab/ICML26-BehaviorVLA。
 
 4. arXiv 链接
    - 当前没有 arXiv ID。

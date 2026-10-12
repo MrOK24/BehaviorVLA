@@ -1,0 +1,3 @@
+Generated with the built-in image_gen tool.
+
+Use case: logo-brand. Asset type: favicon for the BehaviorVLA robotics research project homepage. Generate a single original minimalist front-facing robot head icon, square composition, a friendly intelligent robot with a compact rounded head, two large simple eyes, small side ear units, and a short antenna. Flat graphic style with bold clean silhouette, strong contrast, extremely simple shapes and no tiny details, designed to remain legible at 16x16 and 32x32 pixels. Robot head centered and filling roughly 85% of the canvas. Transparent background with genuine alpha. No letters, no text, no watermark, no decorative scene, no multiple variants, no mockup. Output one square icon.
