@@ -37,8 +37,9 @@
   <title>BehaviorVLA</title>
 
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico?v=robot">
-  <link rel="stylesheet" href="static/css/index.css?v=results-reel4">
-  <script defer src="static/js/index.js?v=results-reel4"></script>
+  <link rel="stylesheet" href="static/css/index.css?v=phase-prior7">
+  <script defer src="static/js/manifold.js?v=phase-prior7"></script>
+  <script defer src="static/js/index.js?v=phase-prior7"></script>
 </head>
 <body id="top">
   <a class="skip" href="#overview">Skip to research</a>
@@ -153,6 +154,21 @@
           </figure>
           </div>
         </div>
+        <figure class="manifold" aria-labelledby="manifold-title">
+          <figcaption>
+            <h2 id="manifold-title">From task prototype to action</h2>
+            <p>The initial observation and instruction retrieve a prototype once per episode. As the robot acts, the encoder tracks its phase. The decoder uses that phase to read nearby anchors and guide the flow policy.</p>
+            <p class="manifold-source">Illustrative geometry · <a href="_ICML_26__BehaviorVLA_camera.pdf#page=3">Fig. 2 &amp; §3</a></p>
+          </figcaption>
+          <div class="manifold-drawing">
+            <div class="manifold-headings" aria-hidden="true"><span>Prototype bank</span><span>Ordered behavior anchors</span></div>
+            <canvas role="img" aria-label="Four task colors link prototype clusters to ordered anchors on a shared surface. A diamond marks the fixed prototype, and a moving point illustrates phase along the selected scene."></canvas>
+            <div class="manifold-key">
+              <div class="manifold-legend" role="group" aria-label="Select a task on the manifold"></div>
+              <span>Video phase · <b class="manifold-phase">Grasp</b></span>
+            </div>
+          </div>
+        </figure>
       </div>
     </div>
     <div class="benchmarks frame" aria-label="Benchmark highlights">

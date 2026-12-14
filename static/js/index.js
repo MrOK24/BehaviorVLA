@@ -21,6 +21,7 @@ function initTaskGallery(hub) {
 
   const story = hub.closest('.task-story');
   const hero = story.querySelector('.hero');
+  const showManifold = initBehaviorManifold(hero.querySelector('.manifold'), tasks, jumpToTask);
   let step = 0;
   let stickyTop = 0;
   let frame = 0;
@@ -101,6 +102,7 @@ function initTaskGallery(hub) {
       card.setAttribute('aria-pressed', String(i === task.center));
     });
     renderPhase(task, task.center);
+    showManifold(task, active);
   }
 
   function updatePlayback() {
