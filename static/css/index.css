@@ -117,13 +117,11 @@ button:focus-visible,input:focus-visible {outline:2px solid #a1e9c2;outline-offs
   margin-bottom:18px;color:#afc0cb;font:11px/1.5 var(--mono);
 }
 .story-guide a {text-decoration-thickness:1px;text-underline-offset:3px}
-@media(prefers-reduced-motion:no-preference){
-  .scene-study.is-entering {animation:task-enter .46s cubic-bezier(.18,.72,.22,1)}
-  @keyframes task-enter {
-    from {opacity:.18;transform:translateY(var(--direction,18px))}
-    to {opacity:1;transform:translateY(0)}
-  }
-}
+/* Stack panels in one stable, clipped viewport. Only the current panel accepts input. */
+.task-stage {display:grid;overflow:clip;padding:5px;margin:-5px}
+.task-stage .scene-study {grid-area:1/1;min-width:0}
+.task-stage .scene-study[inert] {pointer-events:none}
+.task-stage .scene-study[data-away] {visibility:hidden}
 
 .reading-nav {
   position:sticky;top:0;z-index:6;display:flex;gap:clamp(12px,3.2vw,46px);
@@ -164,3 +162,25 @@ main section[id],main article[id] {scroll-margin-top:64px}
   @keyframes raise-column {from {height:0} to {height:var(--rate)}}
 }
 @media print {.reading-nav,.story-guide {display:none!important}.task-story.is-scrollable::after {height:0}.task-story.is-scrollable .hero {position:relative;top:auto}}
+
+.paper-figure figcaption {max-width:none}
+.experiment-links {display:flex;gap:8px 20px;flex-wrap:wrap;margin:0 0 26px}
+.experiment-links a,.experiment-name {font:500 12px/1.5 var(--mono);color:#426072}
+.experiment-list {display:grid;gap:24px}
+.experiment-list .benchmark-card {
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:20px clamp(24px,4vw,68px);align-items:start;
+}
+.experiment-copy header {border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.experiment-copy h3 {line-height:1.14;text-wrap:balance}
+.experiment-copy p {font-size:clamp(15px,1.1vw,17px);line-height:1.65;margin-top:14px;color:#394d59;max-width:62ch}
+.experiment-evidence {min-width:0;padding-left:clamp(20px,2vw,34px);border-left:1px solid var(--line)}
+.experiment-evidence .headline-metric {margin-top:0}
+.experiment-evidence .chart-note {margin-bottom:0}
+.experiment-list details {grid-column:1/-1;min-width:0}
+.experiment-list summary {padding:4px 0}
+.experiment-list tbody tr:hover {background:#e6eff4}
+@media(max-width:820px){
+  .experiment-list .benchmark-card {grid-template-columns:minmax(0,1fr)}
+  .experiment-evidence {border:0;padding:0}
+}

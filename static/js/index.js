@@ -25,12 +25,30 @@ function initTaskGallery(hub) {
   let stickyTop = 0;
   let frame = 0;
 
+  let lastPosition;
+
+  function present(position) {
+    if (position === lastPosition) return;
+    lastPosition = position;
+    const left = Math.floor(position);
+    // Give each task a resting interval, then move both panels on the same track.
+    const t = Math.max(0, Math.min(1, (position - left - .20) / .60));
+    const track = left + t * t * (3 - 2 * t);
+    const index = Math.round(track);
+    if (index !== active) select(index);
+    tasks.forEach(({panel}, i) => {
+      const offset = i - track;
+      panel.toggleAttribute('data-away', Math.abs(offset) >= 1);
+      panel.style.transform = 'translateX(' + (offset * 100) + '%)';
+      panel.inert = i !== index;
+    });
+  }
+
   function syncScroll() {
     frame = 0;
     if (!step) return;
     const position = (stickyTop - story.getBoundingClientRect().top) / step;
-    const index = Math.max(0, Math.min(tasks.length - 1, Math.round(position)));
-    if (index !== active) select(index);
+    present(Math.max(0, Math.min(tasks.length - 1, position)));
   }
 
   function scheduleScroll() {
@@ -45,16 +63,15 @@ function initTaskGallery(hub) {
     stickyTop = Math.min(0, window.innerHeight - hero.offsetHeight - 12);
     story.style.setProperty('--story-top', stickyTop + 'px');
     story.style.setProperty('--story-travel', (tasks.length - 1) * step + 'px');
-    scheduleScroll();
+    if (step) scheduleScroll();
+    else present(active);
   }
 
   function jumpToTask(index) {
-    if (active === index) return;
     if (step) {
       const top = window.scrollY + story.getBoundingClientRect().top - stickyTop;
-      window.scrollTo({top: top + index * step, behavior: 'instant'});
-    }
-    select(index);
+      window.scrollTo({top: top + index * step, behavior: 'smooth'});
+    } else present(index);
   }
 
   function renderPhase(task, i) {
@@ -106,13 +123,9 @@ function initTaskGallery(hub) {
   function select(index) {
     const previous = tasks[active];
     previous.clips.forEach(clip => clip.pause());
-    previous.panel.hidden = true;
-    previous.panel.classList.remove('is-entering');
+    if (previous.panel.contains(document.activeElement)) tabs[index].focus({preventScroll:true});
     const task = tasks[index];
-    task.panel.style.setProperty('--direction', index < active ? '-18px' : '18px');
     active = index;
-    task.panel.hidden = false;
-    task.panel.classList.add('is-entering');
     for (const clip of task.clips) {
       if (clip.dataset.src && !clip.hasAttribute('src')) clip.src = clip.dataset.src;
     }
@@ -152,6 +165,8 @@ function initTaskGallery(hub) {
     if (reduced.matches) {running = false; updatePlayback();}
     measureStory();
   });
+  tasks.forEach(({panel}) => { panel.hidden = false; });
+  present(0);
   select(0);
   measureStory();
   new ResizeObserver(measureStory).observe(hero);
