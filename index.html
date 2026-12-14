@@ -37,30 +37,89 @@
   <title>BehaviorVLA</title>
 
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico?v=robot">
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=20260531-9">
-
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/index.js"></script>
+  <link rel="stylesheet" href="static/css/index.css?v=scene-deck1">
+  <script defer src="static/js/index.js?v=scene-deck1"></script>
 </head>
-<body>
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <main id="main-content">
-    <section class="hero">
-      <div class="hero-body">
-        <div class="container is-max-desktop">
-          <div class="columns is-centered">
-            <div class="column has-text-centered">
-              <h1 class="title is-1 publication-title">
-                From Abstraction to Instantiation:<br>
-                Learning Behavioral Representation for Vision-Language-Action Model
-              </h1>
-
-              <div class="is-size-5 publication-authors">
+<body id="top">
+  <a class="skip" href="#overview">Skip to research</a>
+  <header class="mast">
+    <nav class="nav frame" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">∿</span> BehaviorVLA</a>
+      <div class="nav-links"><a href="#method">Method</a><a href="#results">Results</a><a href="#demos">Demos</a></div>
+    </nav>
+    <div class="hero">
+      <div class="hero-inner frame">
+        <p class="venue">ICML 2026 <span>/</span> Oral presentation</p>
+        <h1>BehaviorVLA</h1>
+        <p class="paper-title">From Abstraction to Instantiation: Learning Behavioral Representation for Vision-Language-Action Model</p>
+        <div class="resources">
+          <a class="primary" href="https://arxiv.org/pdf/2605.22671" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/iLearn-Lab/ICML26-BehaviorVLA" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+          <a href="_ICML_26__BehaviorVLA_camera.pdf" download>PDF <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="study-hub">
+        <div class="study-mode"><button type="button" data-mode="scenes" aria-pressed="true">Scene comparison</button><button type="button" data-mode="drawing" aria-pressed="false">Illustration</button></div>
+        <figure class="scene-study" aria-labelledby="scenes-heading">
+          <figcaption id="scenes-heading"><strong>Stack bowl on plate</strong><a href="#demos">Full demos ↘</a></figcaption>
+          <div class="scene-deck">
+              <button class="scene-card" type="button" data-slot="center" data-stages="0,4.8,9.8" aria-pressed="true" aria-label="Focus Blue bowl · left">
+                <span class="scene-film"><video muted playsinline preload="metadata" poster="static/images/bowl-left.webp" src="static/videos/bowl-left.mp4"></video></span>
+                <span class="scene-name">Blue bowl · left</span>
+                <span class="scene-stage">Grasp</span>
+              </button>
+              <button class="scene-card" type="button" data-slot="right" data-stages="0,4.6,8.9" aria-pressed="false" aria-label="Focus Blue bowl · right">
+                <span class="scene-film"><video muted playsinline preload="metadata" poster="static/images/bowl-right.webp" src="static/videos/bowl-right.mp4"></video></span>
+                <span class="scene-name">Blue bowl · right</span>
+                <span class="scene-stage">Grasp</span>
+              </button>
+              <button class="scene-card" type="button" data-slot="left" data-stages="0,4.4,8.9" aria-pressed="false" aria-label="Focus Pink bowl · warm light">
+                <span class="scene-film"><video muted playsinline preload="metadata" poster="static/images/bowl-pink.webp" src="static/videos/bowl-pink.mp4"></video></span>
+                <span class="scene-name">Pink bowl · warm light</span>
+                <span class="scene-stage">Grasp</span>
+              </button>
+          </div>
+          <div class="scene-control">
+            <button type="button" class="scene-play" aria-label="Play scenes">▶</button>
+            <div class="scene-phases" aria-label="Compare action phases"><button type="button">Grasp</button><button type="button">Transfer</button><button type="button">Release</button></div>
+            <div class="scene-arrows"><button type="button" data-step="-1" aria-label="Previous scene">←</button><button type="button" data-step="1" aria-label="Next scene">→</button></div>
+          </div>
+        </figure>
+      <figure hidden class="motion-study" aria-labelledby="study-caption">
+        <figcaption id="study-caption"><span class="studio-dot"></span>Motion illustration
+          <span class="view-switch" hidden><button type="button" data-view="animation" aria-pressed="true">Illustration</button><button type="button" data-view="footage" aria-pressed="false">Footage</button></span></figcaption>
+        <div class="viewport">
+          <video id="rollout" muted playsinline controls preload="metadata" poster="static/images/rollout-poster.webp" aria-label="Robot picking up a bowl and placing it on a plate">
+            <source src="static/videos/bowl-sequence.mp4" type="video/mp4">
+          </video>
+          <canvas id="motion-canvas" width="620" height="350" role="img" aria-label="Illustrated arm grasping, transferring and releasing a bowl"></canvas>
+          <span class="phase-overlay" aria-hidden="true">Grasp</span>
+        </div>
+        <div class="study-caption"><strong>Stack bowl on plate</strong><a href="#demos">Full demos ↘</a></div>
+        <div class="transport" hidden>
+          <button class="play" type="button" aria-label="Play demonstration">▶</button>
+          <div class="track">
+            <input type="range" min="0" max="13" value="0" step="0.05" aria-label="Demonstration time in seconds">
+            <div class="phase-keys" aria-label="Jump to an annotated phase">
+              <button type="button" data-start="0"><img src="static/images/phase-grasp.webp" alt=""><span>Grasp</span></button>
+              <button type="button" data-start="5.8"><img src="static/images/phase-transfer.webp" alt=""><span>Transfer</span></button>
+              <button type="button" data-start="9.6"><img src="static/images/phase-release.webp" alt=""><span>Release</span></button>
+            </div>
+          </div>
+          <output class="clock" aria-label="Elapsed time">00:00</output>
+        </div>
+      </figure>
+      </div>
+    </div>
+    <div class="benchmarks frame" aria-label="Benchmark highlights">
+      <a href="#robotwin"><span>RoboTwin 2.0 · Hard</span><strong>58<small>%</small></strong><span>Average success rate</span></a>
+      <a href="#libero"><span>LIBERO</span><strong>98<small>%</small></strong><span>Average success rate</span></a>
+      <a href="#calvin"><span>CALVIN · ABC-to-D</span><strong>4.36</strong><span>Average sequence length</span></a>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="split" id="overview">
+      <h2>Overview</h2><div class="reading"><h3>Authors</h3><div class="is-size-5 publication-authors">
                 <span class="author-block"><a href="https://mrok24.github.io/hubing.github.io/" target="_blank" rel="noopener noreferrer">Bing Hu</a><sup>1</sup></span>,
                 <span class="author-block"><a href="https://lizaijing.github.io/" target="_blank" rel="noopener noreferrer">Zaijing Li</a><sup>1,2</sup></span>,
                 <span class="author-block"><a href="https://rshaojimmy.github.io/OrionLab/" target="_blank" rel="noopener noreferrer">Rui Shao</a><sup>&dagger;1,2,3</sup></span>,
@@ -81,135 +140,17 @@
               <div class="is-size-6 publication-correspondence">
                 <span class="author-block"><sup>&dagger;</sup>Corresponding author</span>
               </div>
-
-              <div class="is-size-5 publication-authors">
-                <span class="author-block">Accepted as an Oral at ICML 2026</span>
-              </div>
-
-              <div class="publication-links">
-                <span class="link-block">
-                  <a href="https://arxiv.org/pdf/2605.22671" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="_ICML_26__BehaviorVLA_camera.pdf" download class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fas fa-download"></i>
-                    </span>
-                    <span>PDF</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://github.com/iLearn-Lab/ICML26-BehaviorVLA" target="_blank" rel="noopener noreferrer" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
+      <h3>Abstract</h3><p>Vision-Language-Action (VLA) models often suffer from performance degradation under distribution shifts, as they struggle to learn generalized behavior representations across varying environments. While existing approaches attempt to construct behavior representations through action-centric latent variables, they are often limited by short-horizon temporal fragmentation and static execution-alignment, leading to inconsistent behaviors in complex scenarios. To address these limitations, we propose BehaviorVLA, a framework that facilitates robust manipulation through the learning of a temporally coherent behavioral representations. Our approach features two symmetric components: (1) the Visuomotor Behavior Encoder (VBE), which utilizes a causal Mamba-based architecture to aggregate long-horizon trajectory information into a unified behavior representation; and (2) the Phase-conditioned Behavior Decoder (PBD), which decodes this representation into precise actions by dynamically aligning task-level priors with real-time execution progress. Experiments on RoboTwin 2.0, LIBERO, and CALVIN demonstrate state-of-the-art success rates of 58%, 98%, and 4.36 (Avg. Len), respectively. Notably, in real-world sim-to-real transfer, BehaviorVLA matches the performance of OpenVLA-OFT using only 50% of the demonstration data, showcasing its superior data efficiency and generalization.</p></div>
     </section>
-
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified">
-              <p>
-                Vision-Language-Action (VLA) models often suffer from performance degradation under distribution shifts, as they struggle to learn generalized behavior representations across varying environments. While existing approaches attempt to construct behavior representations through action-centric latent variables, they are often limited by short-horizon temporal fragmentation and static execution-alignment, leading to inconsistent behaviors in complex scenarios. To address these limitations, we propose BehaviorVLA, a framework that facilitates robust manipulation through the learning of a temporally coherent behavioral representations. Our approach features two symmetric components: (1) the Visuomotor Behavior Encoder (VBE), which utilizes a causal Mamba-based architecture to aggregate long-horizon trajectory information into a unified behavior representation; and (2) the Phase-conditioned Behavior Decoder (PBD), which decodes this representation into precise actions by dynamically aligning task-level priors with real-time execution progress. Experiments on RoboTwin 2.0, LIBERO, and CALVIN demonstrate state-of-the-art success rates of 58%, 98%, and 4.36 (Avg. Len), respectively. Notably, in real-world sim-to-real transfer, BehaviorVLA matches the performance of OpenVLA-OFT using only 50% of the demonstration data, showcasing its superior data efficiency and generalization.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Method</h2>
-        <figure class="paper-figure">
-          <img src="static/images/framework.png" alt="Overview of the BehaviorVLA framework">
+    <section id="method"><h2>Method</h2><figure class="paper-figure">
+          <a class="figure-link" href="static/images/framework.png" aria-label="View full-size image: Overview of the BehaviorVLA framework"><img src="static/images/framework.png" alt="Overview of the BehaviorVLA framework" loading="lazy"></a>
           <figcaption>
             <strong>Overview of BehaviorVLA.</strong>
             Given an instruction and observation, the vision-language backbone retrieves a global behavior prototype from the memory bank once at the beginning of an episode. During execution, the Visuomotor Behavior Encoder (VBE) models the current phase online with vision, action, and behavior streams. The Phase-Conditioned Behavior Decoder (PBD) fuses the stable prototype with the evolving phase state to guide the flow policy toward temporally coherent and precise actions.
           </figcaption>
         </figure>
-      </div>
     </section>
-
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Experiments</h2>
-
-        <figure class="paper-figure paper-figure-large">
-          <h3 class="title is-4">RoboTwin 2.0</h3>
-          <img src="static/images/robotwin_results.png" alt="BehaviorVLA performance comparison on RoboTwin 2.0">
-          <figcaption>
-            <strong>Results on RoboTwin 2.0.</strong>
-            Under the Hard setting with domain randomization, BehaviorVLA reaches an average success rate of 58% across 20 bimanual manipulation tasks. The phase-conditioned predictor-corrector design improves both global coordination and local action precision in challenging scenes.
-          </figcaption>
-        </figure>
-
-        <div class="experiment-grid">
-          <figure class="paper-figure paper-figure-medium">
-            <h3 class="title is-4">LIBERO</h3>
-            <img src="static/images/libero_results.png" alt="BehaviorVLA performance comparison on LIBERO">
-            <figcaption>
-              <strong>Results on LIBERO.</strong>
-              BehaviorVLA achieves a 98.0% average success rate across the Spatial, Object, Goal, and Long suites. The strongest improvement appears on LIBERO-Long, where explicit behavior abstraction and phase-aware decoding help prevent temporal drift during extended tasks.
-            </figcaption>
-          </figure>
-
-          <figure class="paper-figure paper-figure-medium">
-            <h3 class="title is-4">CALVIN</h3>
-            <img src="static/images/calvin_results.png" alt="BehaviorVLA performance comparison on CALVIN">
-            <figcaption>
-              <strong>Results on CALVIN.</strong>
-              In the CALVIN ABC-to-D setting, which tests transfer to an unseen environment, BehaviorVLA reaches an average sequence length of 4.36. The learned behavior manifold filters scene-specific variation while preserving transferable task structure.
-            </figcaption>
-          </figure>
-        </div>
-
-        <figure class="paper-figure paper-figure-wide">
-          <h3 class="title is-4">Real-World Evaluation</h3>
-          <img src="static/images/real_world_results.png" alt="BehaviorVLA results on real-world generalization and long-horizon tasks">
-          <figcaption>
-            <strong>Results on real-world manipulation.</strong>
-            On the GALAXEA R1 Lite platform, BehaviorVLA is evaluated on four generalization tasks and four long-horizon tasks. It achieves average success rates of 70% and 55%, respectively, and remains competitive with reduced training data, demonstrating strong data efficiency and robustness to changes in lighting, scenes, object instances, and positions.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section hero is-light">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered has-text-centered">
-          <div class="column conclusion-wide">
-            <h2 class="title is-3">Conclusion</h2>
-            <div class="content has-text-justified">
-              <p>
-                In this work, we introduce BehaviorVLA, a framework designed to enhance the robustness of VLA models by learning temporally coherent behavior representations. Through the synergistic design of the Visuomotor Behavior Encoder and Phase-conditioned Behavior Decoder, our approach effectively balances global behavior abstraction with precise, phase-aligned control. Extensive experiments demonstrate that BehaviorVLA achieves state-of-the-art performance across simulation benchmarks and significantly enhances sim-to-real transfer efficiency, matching leading baselines with only 50% of the fine-tuning data. These results suggest that explicitly modeling structured behavior representations is a scalable and data-efficient path toward robust robotic manipulation in Real-World.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Demo</h2>
-        <div class="columns is-variable is-5">
+    <section id="demos"><h2>Real-world demos</h2><div class="columns is-variable is-5">
           <div class="column">
             <video class="demo-video" controls muted loop playsinline preload="metadata">
               <source src="static/videos/place_bottles_in_basket.mp4" type="video/mp4">
@@ -223,9 +164,38 @@
             <p class="has-text-centered demo-caption">Stack bowl on plate</p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    <section id="results"><h2>Experimental results</h2><div class="results-grid"><figure id="robotwin" class="paper-figure paper-figure-large">
+          <h3 class="result-title">RoboTwin 2.0</h3>
+          <a class="figure-link" href="static/images/robotwin_results.png" aria-label="View full-size image: BehaviorVLA performance comparison on RoboTwin 2.0"><img src="static/images/robotwin_results.png" alt="BehaviorVLA performance comparison on RoboTwin 2.0" loading="lazy"></a>
+          <figcaption>
+            <strong>Results on RoboTwin 2.0.</strong>
+            Under the Hard setting with domain randomization, BehaviorVLA reaches an average success rate of 58% across 20 bimanual manipulation tasks. The phase-conditioned predictor-corrector design improves both global coordination and local action precision in challenging scenes.
+          </figcaption>
+        </figure><figure id="libero" class="paper-figure paper-figure-medium">
+            <h3 class="result-title">LIBERO</h3>
+            <a class="figure-link" href="static/images/libero_results.png" aria-label="View full-size image: BehaviorVLA performance comparison on LIBERO"><img src="static/images/libero_results.png" alt="BehaviorVLA performance comparison on LIBERO" loading="lazy"></a>
+            <figcaption>
+              <strong>Results on LIBERO.</strong>
+              BehaviorVLA achieves a 98.0% average success rate across the Spatial, Object, Goal, and Long suites. The strongest improvement appears on LIBERO-Long, where explicit behavior abstraction and phase-aware decoding help prevent temporal drift during extended tasks.
+            </figcaption>
+          </figure><figure id="calvin" class="paper-figure paper-figure-medium">
+            <h3 class="result-title">CALVIN</h3>
+            <a class="figure-link" href="static/images/calvin_results.png" aria-label="View full-size image: BehaviorVLA performance comparison on CALVIN"><img src="static/images/calvin_results.png" alt="BehaviorVLA performance comparison on CALVIN" loading="lazy"></a>
+            <figcaption>
+              <strong>Results on CALVIN.</strong>
+              In the CALVIN ABC-to-D setting, which tests transfer to an unseen environment, BehaviorVLA reaches an average sequence length of 4.36. The learned behavior manifold filters scene-specific variation while preserving transferable task structure.
+            </figcaption>
+          </figure><figure id="real-world" class="paper-figure paper-figure-wide">
+          <h3 class="result-title">Real-World Evaluation</h3>
+          <a class="figure-link" href="static/images/real_world_results.png" aria-label="View full-size image: BehaviorVLA results on real-world generalization and long-horizon tasks"><img src="static/images/real_world_results.png" alt="BehaviorVLA results on real-world generalization and long-horizon tasks" loading="lazy"></a>
+          <figcaption>
+            <strong>Results on real-world manipulation.</strong>
+            On the GALAXEA R1 Lite platform, BehaviorVLA is evaluated on four generalization tasks and four long-horizon tasks. It achieves average success rates of 70% and 55%, respectively, and remains competitive with reduced training data, demonstrating strong data efficiency and robustness to changes in lighting, scenes, object instances, and positions.
+          </figcaption>
+        </figure></div></section>
+    <section class="split"><h2>Conclusion</h2><p class="reading">In this work, we introduce BehaviorVLA, a framework designed to enhance the robustness of VLA models by learning temporally coherent behavior representations. Through the synergistic design of the Visuomotor Behavior Encoder and Phase-conditioned Behavior Decoder, our approach effectively balances global behavior abstraction with precise, phase-aligned control. Extensive experiments demonstrate that BehaviorVLA achieves state-of-the-art performance across simulation benchmarks and significantly enhances sim-to-real transfer efficiency, matching leading baselines with only 50% of the fine-tuning data. These results suggest that explicitly modeling structured behavior representations is a scalable and data-efficient path toward robust robotic manipulation in Real-World.</p></section>
   </main>
-
+  <footer class="frame"><span>BehaviorVLA · ICML 2026</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
